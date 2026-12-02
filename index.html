@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>Kırmızı Buton</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game">
+      <section class="stage" id="stage">
+        <div class="hud">
+          <div class="points">
+            <span id="points">0</span>
+            <span class="currency">gold</span>
+          </div>
+          <div class="boosts" id="boosts"></div>
+        </div>
+        <canvas id="canvas" aria-label="Kırmızı buton"></canvas>
+        <button class="icon-button" id="settings-open" title="Ayarlar ve istatistikler" aria-label="Ayarlar">⚙</button>
+        <button class="ad-button" id="ad-boost" title="Reklam izle: 2 dakika boyunca tüm gold ×2">
+          <span class="ad-icon">▶</span>
+          <span class="ad-text">
+            <span class="ad-title" id="ad-boost-title">Reklam izle</span>
+            <span class="ad-sub" id="ad-boost-sub"></span>
+          </span>
+        </button>
+        <div class="popups" id="popups"></div>
+        <div class="toast" id="toast" hidden></div>
+      </section>
+
+      <aside class="shop">
+        <!-- Sekme düğmelerinin sırası ui.js içindeki panel sırasıyla aynı olmalı. -->
+        <div class="segmented tabs" id="tabs" style="--count: 3; --index: 0">
+          <span class="segmented-indicator"></span>
+          <button class="active" data-tab="upgrades">Geliştirmeler</button>
+          <button data-tab="research">
+            Yükseltmeler <span class="tab-badge" id="research-badge" hidden></span>
+          </button>
+          <button data-tab="achievements">Başarımlar</button>
+        </div>
+
+        <div class="panel" id="panel-upgrades">
+          <div class="segmented buy-modes" id="buy-modes" style="--count: 4; --index: 0"></div>
+          <ul class="shop-list" id="shop-list"></ul>
+        </div>
+
+        <div class="panel" id="panel-research" hidden>
+          <div class="section-head">
+            <span>Alınan <span class="section-count" id="research-count"></span></span>
+            <button class="link-button" id="research-buy-all">Uygun olanları al</button>
+          </div>
+          <ul class="research-list" id="research-list"></ul>
+          <p class="research-empty" id="research-empty">
+            Geliştirme aldıkça ve oynadıkça yeni yükseltmeler açılır.
+          </p>
+        </div>
+
+        <div class="panel" id="panel-achievements" hidden>
+          <div class="section-head">
+            <span>Açılan <span class="section-count" id="achievement-count"></span></span>
+            <span class="achievement-bonus" id="achievement-bonus"></span>
+          </div>
+          <ul class="achievement-list" id="achievement-list"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <div class="modal" id="offline-modal" hidden>
+      <div class="modal-card">
+        <div class="modal-coin">★</div>
+        <h2 class="modal-title">Tekrar hoş geldin!</h2>
+        <p class="modal-text">Sen yokken <strong id="offline-amount"></strong> kazandın.</p>
+        <div class="modal-actions">
+          <button class="btn" id="offline-collect">Topla</button>
+          <button class="btn btn-gold" id="offline-double">▶ Reklam izle ×2</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="settings-modal" hidden>
+      <div class="modal-card settings-card">
+        <button class="modal-close" id="settings-close" aria-label="Kapat">✕</button>
+        <h2 class="modal-title">Ayarlar</h2>
+        <div class="settings-list">
+          <label class="setting">
+            <span>Ses efektleri</span>
+            <input type="checkbox" class="switch" data-setting="sound" />
+          </label>
+          <label class="setting">
+            <span>Ekran sarsıntısı</span>
+            <input type="checkbox" class="switch" data-setting="shake" />
+          </label>
+          <label class="setting">
+            <span>Kombo kamera yakınlaşması</span>
+            <input type="checkbox" class="switch" data-setting="zoom" />
+          </label>
+        </div>
+
+        <h3 class="section-title">İstatistikler</h3>
+        <dl class="stats" id="stats"></dl>
+
+        <button class="btn btn-danger" id="reset-open">Oyunu sıfırla</button>
+      </div>
+    </div>
+
+    <div class="modal" id="reset-modal" hidden>
+      <div class="modal-card">
+        <h2 class="modal-title">Emin misin?</h2>
+        <p class="modal-text">
+          Tüm gold, geliştirmeler, başarımlar ve istatistikler silinecek. Bu işlem geri alınamaz.
+        </p>
+        <div class="modal-actions">
+          <button class="btn" id="reset-cancel">Vazgeç</button>
+          <button class="btn btn-danger" id="reset-confirm">Sıfırla</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-overlay" id="ad-overlay" hidden>
+      <div class="ad-box">
+        <span class="ad-label">Reklam (test)</span>
+        <span class="ad-countdown" id="ad-countdown"></span>
+      </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
